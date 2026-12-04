@@ -107,14 +107,7 @@ export const LoginPage: React.FC = () => {
             {loading ? 'Signing in...' : 'Login'}
           </button>
 
-          <div className="pt-3 border-t border-beige text-[11px] text-stone-500 space-y-1">
-            <div className="font-semibold text-charcoal">Seeded Demo Accounts:</div>
-            <div>Admin: <span className="font-mono">admin / Admin@123</span></div>
-            <div>Staff: <span className="font-mono">staff1 / Staff@123</span></div>
-            <div>Agent: <span className="font-mono">agent1 / Agent@123</span></div>
-          </div>
-
-          <div className="text-center pt-1">
+          <div className="text-center pt-2 border-t border-beige">
             <Link to="/" className="text-xs text-navy hover:underline">
               ← Return to Public Website
             </Link>
