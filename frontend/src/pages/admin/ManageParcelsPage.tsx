@@ -14,9 +14,11 @@ export const ManageParcelsPage: React.FC = () => {
 
   const [assignModal, setAssignModal] = useState<{ parcel: any; agentId: string; notes: string } | null>(null);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   const loadParcels = async () => {
     setLoading(true);
+    setError('');
     try {
       const params: any = {};
       if (filters.q) params.q = filters.q;
@@ -26,6 +28,8 @@ export const ManageParcelsPage: React.FC = () => {
       if (filters.toDate) params.toDate = filters.toDate;
       const res = await api.get('/internal/parcels', { params });
       setParcels(res.data);
+    } catch (err: any) {
+      setError(err.response?.data?.error || 'Failed to load parcels.');
     } finally {
       setLoading(false);
     }
@@ -39,22 +43,32 @@ export const ManageParcelsPage: React.FC = () => {
   const handleAssign = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!assignModal) return;
-    await api.post('/internal/assignments', {
-      parcelId: assignModal.parcel.parcelId,
-      agentId: Number(assignModal.agentId),
-      notes: assignModal.notes,
-    });
-    setMessage(`Assigned ${assignModal.parcel.trackingNumber} successfully.`);
-    setAssignModal(null);
-    loadParcels();
+    setError('');
+    try {
+      await api.post('/internal/assignments', {
+        parcelId: assignModal.parcel.parcelId,
+        agentId: Number(assignModal.agentId),
+        notes: assignModal.notes,
+      });
+      setMessage(`Assigned ${assignModal.parcel.trackingNumber} successfully.`);
+      setAssignModal(null);
+      loadParcels();
+    } catch (err: any) {
+      setError(err.response?.data?.error || 'Failed to assign parcel.');
+    }
   };
 
   const handleCancelOrArchive = async (parcel: any, archiveOnly: boolean) => {
     const label = archiveOnly ? 'archive' : 'cancel';
     if (!window.confirm(`Are you sure you want to ${label} parcel ${parcel.trackingNumber}?`)) return;
-    await api.post(`/internal/parcels/${parcel.parcelId}/cancel`, null, { params: { archiveOnly } });
-    setMessage(`Parcel ${parcel.trackingNumber} ${archiveOnly ? 'archived' : 'cancelled'}.`);
-    loadParcels();
+    setError('');
+    try {
+      await api.post(`/internal/parcels/${parcel.parcelId}/cancel`, null, { params: { archiveOnly } });
+      setMessage(`Parcel ${parcel.trackingNumber} ${archiveOnly ? 'archived' : 'cancelled'}.`);
+      loadParcels();
+    } catch (err: any) {
+      setError(err.response?.data?.error || `Failed to ${label} parcel.`);
+    }
   };
 
   return (
@@ -74,6 +88,11 @@ export const ManageParcelsPage: React.FC = () => {
       {message && (
         <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-status-delivered font-medium">
           {message}
+        </div>
+      )}
+      {error && (
+        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-status-failed font-medium">
+          {error}
         </div>
       )}
 

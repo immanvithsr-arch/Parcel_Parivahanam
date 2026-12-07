@@ -41,9 +41,7 @@ export const PodPage: React.FC = () => {
       if (remarks) fd.append('remarks', remarks);
       if (file) fd.append('evidenceFile', file);
 
-      const res = await api.post('/internal/pod', fd, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      const res = await api.post('/internal/pod', fd);
       setResult(res.data);
       setTrackingNumber('');
       setRecipientName('');

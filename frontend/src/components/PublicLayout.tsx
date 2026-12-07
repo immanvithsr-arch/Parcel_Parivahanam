@@ -21,7 +21,7 @@ export const PublicLayout: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-ivory text-charcoal">
       {/* Top Heritage Bar */}
       <header className="bg-navy text-white border-b-2 border-gold sticky top-0 z-40 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[72px] py-3 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 shrink-0">
             <img
               src="/falcon-mascot.jpg"
