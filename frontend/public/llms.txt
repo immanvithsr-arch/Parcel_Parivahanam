@@ -1,0 +1,13 @@
+# Parsal-Parivahanam (PP)
+
+> Courier, Parcel Delivery, Shipment Tracking, and Logistics Management Platform.
+
+## Public Pages
+
+- [Home](https://parsal-parivahanam.netlify.app/)
+- [Track Shipment](https://parsal-parivahanam.netlify.app/track)
+- [Bulk Tracking](https://parsal-parivahanam.netlify.app/bulk-tracking)
+- [Our Services](https://parsal-parivahanam.netlify.app/services)
+- [PIN Code Search](https://parsal-parivahanam.netlify.app/pincode-search)
+- [Help Centre & FAQs](https://parsal-parivahanam.netlify.app/help)
+- [Contact & Complaints](https://parsal-parivahanam.netlify.app/contact)

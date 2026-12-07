@@ -27,7 +27,7 @@ export const HomePage: React.FC = () => {
       <section className="bg-navy text-white border-b-4 border-gold">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-light border border-gold/50 text-gold-light text-xs font-semibold uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-dark border border-gold/60 text-gold-light text-xs font-semibold uppercase tracking-widest">
               Speed · Reliability · Trust
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
@@ -58,7 +58,7 @@ export const HomePage: React.FC = () => {
                 </button>
               </form>
               {error && <p className="text-xs text-status-failed mt-2 font-medium">{error}</p>}
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span>Sample IDs:</span>
                   {['CPT-2026-A7K921', 'CPT-2026-B4M812', 'CPT-2026-C9P305'].map((sample) => (
@@ -84,11 +84,14 @@ export const HomePage: React.FC = () => {
               <img
                 src="/falcon-mascot.jpg"
                 alt="Parsal-Parivahanam Falcon Mascot"
+                width={224}
+                height={224}
+                fetchPriority="high"
                 className="w-56 h-56 mx-auto object-contain rounded-xl"
               />
               <div className="mt-4 pt-4 border-t border-beige">
                 <div className="font-serif text-lg font-bold text-navy">Parsal-Parivahanam (PP)</div>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-stone-600 mt-1">
                   Unified parcel booking, hub-to-hub movement history, and verified delivery confirmation.
                 </p>
               </div>
@@ -113,7 +116,7 @@ export const HomePage: React.FC = () => {
             { step: '04', title: 'Receive Delivery', desc: 'Delivery agent completes handover with recorded Proof of Delivery.' },
           ].map((item) => (
             <div key={item.step} className="bg-white border border-beige rounded-xl p-5 shadow-sm">
-              <div className="text-xs font-mono font-bold text-gold bg-gold-soft inline-block px-2.5 py-1 rounded">
+              <div className="text-xs font-mono font-bold text-navy bg-gold-soft border border-gold/50 inline-block px-2.5 py-1 rounded">
                 STEP {item.step}
               </div>
               <h3 className="font-serif text-lg font-bold text-navy mt-3">{item.title}</h3>

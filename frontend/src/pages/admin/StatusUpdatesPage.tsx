@@ -30,8 +30,12 @@ export const StatusUpdatesPage: React.FC = () => {
   const [error, setError] = useState('');
 
   const loadParcels = async () => {
-    const res = await api.get('/internal/parcels');
-    setParcels(res.data);
+    try {
+      const res = await api.get('/internal/parcels');
+      setParcels(res.data);
+    } catch (err: any) {
+      setError(err.response?.data?.error || 'Unable to load parcels.');
+    }
   };
 
   useEffect(() => {
@@ -99,6 +103,13 @@ export const StatusUpdatesPage: React.FC = () => {
                 </option>
               ))}
             </select>
+            {parcels.length === 0 && !error && (
+              <p className="text-[11px] text-status-pending mt-1">
+                {user?.role === 'AGENT'
+                  ? 'No parcels assigned to you yet. Ask Courier Staff to assign a parcel to you in Manage Parcels.'
+                  : 'No active parcels found.'}
+              </p>
+            )}
           </div>
 
           <div>

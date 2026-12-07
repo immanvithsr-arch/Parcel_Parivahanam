@@ -2,11 +2,13 @@ package in.parsalparivahanam.controller;
 
 import in.parsalparivahanam.entity.AppSetting;
 import in.parsalparivahanam.entity.AuditLog;
+import in.parsalparivahanam.entity.DeliveryAgent;
 import in.parsalparivahanam.entity.PinCodeDirectory;
 import in.parsalparivahanam.entity.User;
 import in.parsalparivahanam.exception.ApiException;
 import in.parsalparivahanam.repository.AppSettingRepository;
 import in.parsalparivahanam.repository.AuditLogRepository;
+import in.parsalparivahanam.repository.DeliveryAgentRepository;
 import in.parsalparivahanam.repository.PinCodeDirectoryRepository;
 import in.parsalparivahanam.repository.UserRepository;
 import in.parsalparivahanam.service.AuditLogService;
@@ -27,6 +29,7 @@ public class AdminController {
     private final AppSettingRepository settingRepository;
     private final AuditLogRepository auditLogRepository;
     private final PinCodeDirectoryRepository pinRepository;
+    private final DeliveryAgentRepository agentRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuditLogService auditLogService;
 
@@ -35,12 +38,14 @@ public class AdminController {
             AppSettingRepository settingRepository,
             AuditLogRepository auditLogRepository,
             PinCodeDirectoryRepository pinRepository,
+            DeliveryAgentRepository agentRepository,
             PasswordEncoder passwordEncoder,
             AuditLogService auditLogService) {
         this.userRepository = userRepository;
         this.settingRepository = settingRepository;
         this.auditLogRepository = auditLogRepository;
         this.pinRepository = pinRepository;
+        this.agentRepository = agentRepository;
         this.passwordEncoder = passwordEncoder;
         this.auditLogService = auditLogService;
     }
@@ -76,6 +81,7 @@ public class AdminController {
         u.setIsActive(true);
 
         User saved = userRepository.save(u);
+        ensureAgentProfileIfAgent(saved);
         auditLogService.log(actor, "CREATE_USER", "USER", String.valueOf(saved.getUserId()), saved.getUsername() + " (" + saved.getRole() + ")");
         return toUserDto(saved);
     }
@@ -95,8 +101,23 @@ public class AdminController {
         }
 
         User saved = userRepository.save(u);
+        ensureAgentProfileIfAgent(saved);
         auditLogService.log(actor, "UPDATE_USER", "USER", String.valueOf(id), saved.getUsername());
         return toUserDto(saved);
+    }
+
+    private void ensureAgentProfileIfAgent(User u) {
+        if (u.getRole() == User.Role.AGENT && agentRepository.findByUser_UserId(u.getUserId()).isEmpty()) {
+            DeliveryAgent ag = new DeliveryAgent();
+            ag.setUser(u);
+            ag.setFullName(u.getFullName());
+            ag.setPhone(u.getPhone());
+            ag.setEmail(u.getEmail());
+            ag.setVehicleNumber("UNASSIGNED");
+            ag.setAssignedArea("General");
+            ag.setEmploymentStatus(DeliveryAgent.EmploymentStatus.ACTIVE);
+            agentRepository.save(ag);
+        }
     }
 
     @GetMapping("/settings")

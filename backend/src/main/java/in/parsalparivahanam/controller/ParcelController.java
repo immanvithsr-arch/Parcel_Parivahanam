@@ -56,7 +56,17 @@ public class ParcelController {
         Long effectiveAgentId = agentId;
         if (actor.getRole() == User.Role.AGENT) {
             DeliveryAgent ag = agentRepository.findByUser_UserId(actor.getUserId())
-                    .orElseThrow(() -> new ApiException(HttpStatus.FORBIDDEN, "No delivery agent profile linked."));
+                    .orElseGet(() -> {
+                        DeliveryAgent created = new DeliveryAgent();
+                        created.setUser(actor);
+                        created.setFullName(actor.getFullName());
+                        created.setPhone(actor.getPhone());
+                        created.setEmail(actor.getEmail());
+                        created.setVehicleNumber("UNASSIGNED");
+                        created.setAssignedArea("General");
+                        created.setEmploymentStatus(DeliveryAgent.EmploymentStatus.ACTIVE);
+                        return agentRepository.save(created);
+                    });
             effectiveAgentId = ag.getAgentId();
         }
 

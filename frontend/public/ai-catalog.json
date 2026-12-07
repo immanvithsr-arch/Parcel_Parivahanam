@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "name": "Parsal-Parivahanam",
+  "description": "Courier, parcel delivery, shipment tracking, and logistics management platform.",
+  "url": "https://parsal-parivahanam.netlify.app/",
+  "resources": [
+    {
+      "name": "Track Shipment",
+      "url": "https://parsal-parivahanam.netlify.app/track"
+    },
+    {
+      "name": "Bulk Tracking",
+      "url": "https://parsal-parivahanam.netlify.app/bulk-tracking"
+    },
+    {
+      "name": "PIN Code Search",
+      "url": "https://parsal-parivahanam.netlify.app/pincode-search"
+    }
+  ]
+}

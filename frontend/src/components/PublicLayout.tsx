@@ -26,6 +26,8 @@ export const PublicLayout: React.FC = () => {
             <img
               src="/falcon-mascot.jpg"
               alt="Parsal-Parivahanam Falcon"
+              width={44}
+              height={44}
               className="w-11 h-11 rounded-lg object-cover bg-white p-0.5 border border-gold/70"
             />
             <div>
@@ -128,7 +130,7 @@ export const PublicLayout: React.FC = () => {
               />
               <span className="font-serif text-lg font-bold text-white">Parsal-Parivahanam</span>
             </div>
-            <p className="text-xs leading-relaxed text-stone-400">
+            <p className="text-xs leading-relaxed text-stone-300">
               Dedicated courier, parcel booking, shipment tracking, and logistics operations platform built on Speed, Reliability, and Trust.
             </p>
           </div>
@@ -151,14 +153,14 @@ export const PublicLayout: React.FC = () => {
           </div>
           <div>
             <h3 className="text-sm font-semibold text-gold-light uppercase tracking-wider mb-3">Contact</h3>
-            <p className="text-xs text-stone-400 leading-relaxed">
+            <p className="text-xs text-stone-300 leading-relaxed">
               14 Heritage Logistics Enclave, Devanahalli, Bengaluru - 562110
             </p>
             <p className="text-xs text-stone-300 mt-2">Helpline: +91-80-4120-7890</p>
             <p className="text-xs text-stone-300">Email: support@parsalparivahanam.in</p>
           </div>
         </div>
-        <div className="border-t border-navy py-4 text-center text-xs text-stone-400">
+        <div className="border-t border-navy py-4 text-center text-xs text-stone-300">
           © {new Date().getFullYear()} Parsal-Parivahanam (PP). All rights reserved. · Privacy Policy · Terms &amp; Conditions
         </div>
       </footer>
